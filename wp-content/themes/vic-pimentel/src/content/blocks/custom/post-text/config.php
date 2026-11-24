@@ -5,6 +5,6 @@ $config = [
     'icon' => 'editor-alignleft',
     'field_defaults' => [
         'spacing_top' => 'none',
-        'spacing_bottom' => 'default',
+        'spacing_bottom' => 'normal',
     ],
 ];

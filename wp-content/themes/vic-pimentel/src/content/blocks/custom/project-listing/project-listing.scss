@@ -77,10 +77,16 @@
     .listing-results {
         @include typography($p-xs);
 
+        display: none;
         margin: 0;
         color: $text-5;
         white-space: nowrap;
         transition: opacity $fast $ease;
+
+        // Figma: the count only shows from tablet up (no room beside the tabs on mobile).
+        @include media('>=tablet') {
+            display: block;
+        }
 
         &.is-updating {
             opacity: 0;
@@ -90,13 +96,20 @@
     .listing-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: $space-l $space-m;
-        margin: 0;
+        // Figma: rows 48 apart from 1280 (row pb + gap), column-gap apart below.
+        gap: $space-m;
+        // Figma: each card row keeps its space-m bottom padding, so the last one adds to the block's.
+        margin: 0 0 $space-m;
         padding: 0;
         list-style: none;
 
-        @include media('>=mobile-large') {
+        // Figma 600/380: one card per row.
+        @include media('>=tablet') {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @include media('>=desktop-small') {
+            row-gap: $space-l;
         }
 
         @include media('>=desktop-medium') {

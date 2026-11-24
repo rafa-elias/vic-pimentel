@@ -23,10 +23,16 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: $space-m;
-        padding: $space-m 0;
+        padding: calc(2 * #{$space-m}) 0;
         border-top: rem(2) solid $divider;
 
-        @include media('>=mobile-large') {
+        // Figma: the last row only keeps its own bottom padding.
+        &:last-child {
+            padding-bottom: $space-m;
+        }
+
+        // Figma: title above text up to 1280, side by side from 1440.
+        @include media('>=desktop-medium') {
             grid-template-columns: rem(250) minmax(0, 1fr);
         }
     }

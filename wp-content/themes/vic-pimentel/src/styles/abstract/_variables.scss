@@ -206,7 +206,8 @@ $horizontal-padding: $space-l;
 
 $vertical-none: 0;
 $vertical-small: $space-m;
-$vertical-medium: $space-l;
+// 'normal' = project content rhythm in Figma: wrapper gap (space-l) + block bottom padding (space-m) → 72/40/32.
+$vertical-medium: calc(#{$space-l} + #{$space-m});
 $vertical-default: $space-xl;
 $vertical-large: $space-2xl;
 
@@ -222,7 +223,8 @@ $header-height: fluid((100 100 100 80 50 50));
 $bottom-nav-height: rem(74);
 
 // Blur
-$glass-blur: blur(rem(20));
+// Figma background blur 20 ≈ CSS blur(10px) (Figma radius is ~2× the CSS standard deviation).
+$glass-blur: blur(rem(10));
 
 // -----------------------------------------------------------------------------
 // Transitions

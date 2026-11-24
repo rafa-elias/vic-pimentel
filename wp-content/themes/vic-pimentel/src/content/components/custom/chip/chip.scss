@@ -5,7 +5,7 @@
 
     display: inline-flex;
     align-items: center;
-    height: rem(32);
+    height: fluid((32 32 32 30 28 28));
     padding: 0 $space-s;
     color: $text-4;
     border: 1px solid $chip-border;

@@ -41,7 +41,7 @@
         @include typography($action-l);
 
         width: 100%;
-        height: rem(50);
+        height: fluid((50 50 50 44 40 40));
         padding: rem(4) $space-s;
         color: $text-3;
         background: $surface-hover;

@@ -2,13 +2,12 @@
 
 // Project detail — enqueued on is_singular('post') (core/assets.php).
 body.single-post .is-root-container {
+    // Figma: section padding-top (space-xl) + hero padding-top (space-xl) → 128/96/48;
+    // bottom: hero pb (space-m) + wrapper gap (space-l) to the first content block.
     .project-hero {
         position: relative;
-        padding: calc(#{$header-height} + #{$space-l}) 0 $space-l;
-
-        @include media('>=desktop-small') {
-            padding-top: calc(#{$header-height} + #{$space-xl});
-        }
+        // Mobile page frame keeps the meta clear of the 50px header: 84px.
+        padding: fluid((128 128 128 96 84 84)) 0 calc(#{$space-l} + #{$space-m});
     }
 
     .project-hero-inner {
@@ -38,8 +37,8 @@ body.single-post .is-root-container {
     }
 
     .project-meta-divider {
-        width: rem(2);
-        height: rem(18);
+        width: fluid((2 2 2 1 1 1));
+        height: fluid((18 18 18 16 16 16));
         background: $text-1;
     }
 
@@ -61,7 +60,7 @@ body.single-post .is-root-container {
     .project-favicon {
         position: relative;
         flex: 0 0 auto;
-        width: fluid((40 40 40 36 32 28));
+        width: fluid((40 40 40 40 32 24));
         aspect-ratio: 1;
         overflow: hidden;
         border-radius: $radius-m;
@@ -77,7 +76,8 @@ body.single-post .is-root-container {
         @include glass($radius-l);
 
         width: 100%;
-        padding: $space-l;
+        // Figma strokes sit inside the box; take the 1px border out of the padding.
+        padding: calc(#{$space-l} - 1px);
     }
 
     .project-thumbnail-media {
@@ -96,8 +96,9 @@ body.single-post .is-root-container {
         position: relative;
         z-index: 1;
         // Spacing between project blocks comes from each block's own spacing_bottom
-        // (config default), so the editor canvas and the front end match.
-        padding-top: $space-l;
+        // ('normal' = wrapper gap space-l + block pb space-m), so the editor canvas and the
+        // front end match. Figma closes the section with space-xl instead of that gap.
+        padding-bottom: calc(#{$space-xl} - #{$space-l});
     }
 
     .project-section {
@@ -110,9 +111,10 @@ body.single-post .is-root-container {
         gap: $space-l;
     }
 
+    // Figma: the "View all" link sits on the heading's bottom edge.
     .project-section-head {
         display: flex;
-        align-items: center;
+        align-items: flex-end;
         justify-content: space-between;
         gap: $space-m;
     }
@@ -127,12 +129,15 @@ body.single-post .is-root-container {
     .project-related-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: $space-l $space-m;
-        margin: 0;
+        // Figma: rows 48 apart from 1280 (row pb + gap), column-gap apart below.
+        gap: $space-m;
+        // Figma: each card row keeps its space-m bottom padding, so the last one adds to the section's.
+        margin: 0 0 $space-m;
         padding: 0;
         list-style: none;
 
-        @include media('>=mobile-large') {
+        // Figma 600/380: one card per row.
+        @include media('>=tablet') {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
@@ -140,12 +145,14 @@ body.single-post .is-root-container {
     .project-highlights-grid {
         @include media('>=desktop-small') {
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            row-gap: $space-l;
         }
     }
 
     .project-related-grid {
         @include media('>=desktop-small') {
             grid-template-columns: repeat(4, minmax(0, 1fr));
+            row-gap: $space-l;
         }
     }
 }

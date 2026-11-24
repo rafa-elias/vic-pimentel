@@ -17,6 +17,7 @@
         display: flex;
         flex-direction: column;
         gap: $space-l;
+        padding-bottom: $space-m;
     }
 
     .text-heading {
@@ -47,8 +48,10 @@
 
         display: flex;
         flex-direction: column;
-        margin: 0;
-        padding: $space-m rem(4);
+        // Figma: the wrapper keeps space-m below the card.
+        margin: 0 0 $space-m;
+        // Figma strokes sit inside the box; take the 1px border out of the padding.
+        padding: calc(#{$space-m} - 1px) rem(3);
         list-style: none;
 
         li + li {
@@ -61,12 +64,13 @@
     .text-list-row {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: $space-xs $space-m;
+        gap: $space-m;
         align-items: center;
         padding: 0 $space-m;
         color: inherit;
 
-        @include media('>=mobile-large') {
+        // Figma: title above text up to 1280.
+        @include media('>=desktop-medium') {
             grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }

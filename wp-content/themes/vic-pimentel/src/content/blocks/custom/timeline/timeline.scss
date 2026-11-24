@@ -16,14 +16,17 @@
         grid-template-areas:
             'label years'
             'body body';
-        gap: $space-m $space-l;
-        padding-top: $space-l;
+        gap: $space-l $space-xs;
+        // Up to 1280 the row content is a centred 850 column (label + years, then body).
+        padding: $space-l max(0px, calc((100% - #{$wrapper-content}) / 2)) $space-m;
         border-top: rem(2) solid $divider;
 
+        // From 1440: fixed 330 side columns, body centred (max 850) in the middle one.
         @include media('>=desktop-medium') {
-            grid-template-columns: minmax(0, 1fr) minmax(0, $wrapper-content) minmax(0, 1fr);
+            grid-template-columns: rem(330) minmax(0, 1fr) rem(330);
             grid-template-areas: 'label body years';
             gap: $space-l;
+            padding-inline: 0;
         }
     }
 
@@ -38,13 +41,21 @@
         @include typography($heading-xs);
 
         grid-area: years;
+        align-self: end;
         margin: 0;
         text-align: right;
         white-space: nowrap;
+
+        @include media('>=desktop-medium') {
+            align-self: start;
+        }
     }
 
     .timeline-body {
         grid-area: body;
+        justify-self: center;
+        width: 100%;
+        max-width: $wrapper-content;
         display: flex;
         flex-direction: column;
         gap: $space-m;

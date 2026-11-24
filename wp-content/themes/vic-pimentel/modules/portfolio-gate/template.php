@@ -35,8 +35,8 @@ $text = $state === 'loading' ? vp_access_setting('loading_text') : vp_access_set
                     data-seconds="<?= (int) $state_data['seconds'] ?>"
                     role="status">
                     <svg class="gate-progress" viewBox="0 0 40 40" aria-hidden="true" style="--duration: <?= (int) $state_data['seconds'] ?>s">
-                        <circle class="gate-progress-track" cx="20" cy="20" r="18.5"/>
-                        <circle class="gate-progress-bar" cx="20" cy="20" r="18.5" pathLength="100"/>
+                        <circle class="gate-progress-track" cx="20" cy="20" r="18"/>
+                        <circle class="gate-progress-bar" cx="20" cy="20" r="18" pathLength="100"/>
                     </svg>
 
                     <div class="gate-copy">
@@ -54,6 +54,7 @@ $text = $state === 'loading' ? vp_access_setting('loading_text') : vp_access_set
                     <?php endif ?>
                 </div>
 
+                <div class="gate-access">
                 <form class="gate-form js-gate-form" method="post" action="<?= esc_url(admin_url('admin-post.php')) ?>" data-ajax-url="<?= esc_url(admin_url('admin-ajax.php')) ?>" novalidate>
                     <input type="hidden" name="action" value="<?= esc_attr(VP_ACCESS_ACTION) ?>">
                     <input type="hidden" name="redirect_to" value="<?= esc_url($state_data['redirect']) ?>">
@@ -91,6 +92,7 @@ $text = $state === 'loading' ? vp_access_setting('loading_text') : vp_access_set
                         <?php component('copy-email', ['email' => $email, 'style' => 'inline']); ?>
                     </p>
                 <?php endif ?>
+                </div>
             <?php endif ?>
         </div>
     </main>

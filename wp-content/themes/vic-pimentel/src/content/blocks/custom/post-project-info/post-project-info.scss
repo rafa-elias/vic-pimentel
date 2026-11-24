@@ -7,7 +7,8 @@
         display: flex;
         flex-direction: column;
         gap: $space-m;
-        padding: $space-m rem(4);
+        // Figma strokes sit inside the box; take the 1px border out of the padding.
+        padding: calc(#{$space-m} - 1px) rem(3);
     }
 
     .project-info-title {
@@ -17,6 +18,7 @@
         padding: 0 $space-m;
     }
 
+    // Figma: a divider above each row and one closing the list, 8px either side.
     .project-info-rows {
         display: flex;
         flex-direction: column;
@@ -28,11 +30,17 @@
         display: flex;
         justify-content: space-between;
         gap: $space-m;
-        padding: 0 $space-m;
+        padding: $space-xs $space-m 0;
+        border-top: 1px solid $border;
+
+        &:last-child {
+            padding-bottom: $space-xs;
+            border-bottom: 1px solid $border;
+        }
 
         dt,
         dd {
-            @include typography($p-xs);
+            @include typography($p-2xs);
 
             margin: 0;
         }

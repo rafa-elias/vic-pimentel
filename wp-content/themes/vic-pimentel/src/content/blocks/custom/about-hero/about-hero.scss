@@ -8,28 +8,30 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         gap: $space-l;
-        padding-top: calc(#{$header-height} + #{$space-l});
+        // Figma: section padding-top (space-xl) + wrapper padding-top (space-2xl) → 192/112/72.
+        padding-top: calc(#{$space-xl} + #{$space-2xl});
 
-        @include media('>=tablet') {
-            grid-template-columns: auto minmax(0, 1fr);
-            padding-top: calc(#{$header-height} + #{$space-2xl});
-        }
-
-        // Centred 850 column with the media in the left gutter, once the gutter fits it.
+        // Stacked and centred up to 1280; from 1440 three columns — media · copy · empty — with
+        // fixed side columns (Figma 300 at 1440, 400 at 1920) and the copy centred in the middle.
         @include media('>=desktop-medium') {
-            grid-template-columns: minmax(0, 1fr) minmax(0, $wrapper-content) minmax(0, 1fr);
+            grid-template-columns: fluid((400 300 300 300 300 300)) minmax(0, 1fr) fluid((400 300 300 300 300 300));
         }
     }
 
     .about-media {
-        @include media('>=tablet') {
-            max-width: rem(400);
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        min-width: 0;
+
+        @include media('>=desktop-medium') {
+            justify-content: flex-start;
         }
     }
 
     .about-image {
         position: relative;
-        width: fluid((300 260 220 200 190 190));
+        width: fluid((300 200 200 200 150 150));
         max-width: 100%;
         aspect-ratio: 1;
         overflow: hidden;
@@ -42,10 +44,15 @@
         }
     }
 
+    // Headline → text: column gap (space-l) + headline row pb (space-m) → 72/40/32.
     .about-content {
         display: flex;
         flex-direction: column;
-        gap: $space-l;
+        gap: calc(#{$space-l} + #{$space-m});
+        justify-self: center;
+        width: 100%;
+        max-width: $wrapper-content;
+        padding-bottom: $space-m;
     }
 
     .about-headline {

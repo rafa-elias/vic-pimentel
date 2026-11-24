@@ -46,14 +46,14 @@
         display: flex;
         align-items: center;
         gap: $space-xs;
-        min-height: rem(24);
+        min-height: fluid((24 24 24 24 16 16));
     }
 
     .card-favicon {
         position: relative;
-        flex: 0 0 rem(24);
-        width: rem(24);
-        height: rem(24);
+        flex: 0 0 auto;
+        width: fluid((24 24 24 24 16 16));
+        height: fluid((24 24 24 24 16 16));
         overflow: hidden;
         border-radius: $radius-s;
         background: $surface-hover;

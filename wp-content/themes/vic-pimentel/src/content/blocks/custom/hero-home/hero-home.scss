@@ -14,8 +14,10 @@
         overflow: hidden;
         background: $black;
 
+        // The block's spacing-top class zeroes the section padding, so the 16px top inset lives here.
         @include media('>=desktop-small') {
             min-height: calc(100svh - #{rem(16)});
+            margin-top: rem(16);
         }
 
         > .component-scene {
@@ -29,23 +31,31 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        gap: $space-l;
+        gap: $space-s;
         width: 100%;
-        padding: calc(#{$header-height} + #{$space-l}) $space-l calc(#{$bottom-nav-height} + #{$space-l});
+        // Figma: the intro sits in the middle of the panel; the header/bottom nav float over it.
+        padding: calc(#{$bottom-nav-height} + #{$space-l}) $space-l;
 
+        // Intro centred between the panel's top padding and the split headline (Figma: container
+        // padding space-l, gap space-s); the header floats over the top of that area.
         @include media('>=desktop-small') {
-            justify-content: space-between;
-            padding: calc(#{$header-height} + #{$space-2xl}) $space-l $space-l;
+            justify-content: flex-end;
+            padding: $space-l;
         }
     }
 
     .hero-intro {
         @include typography($p-2xl-bold);
 
-        max-width: rem(750);
+        max-width: rem(550);
         margin: 0;
         text-align: center;
         color: $text-1;
+
+        @include media('>=desktop-small') {
+            max-width: rem(750);
+            margin: auto 0;
+        }
 
         .muted {
             color: $text-3;
@@ -59,7 +69,7 @@
         @include sr-only;
 
         font-size: fluid((150 104 54 54 32 24), $extrapolate: true);
-        line-height: 1;
+        line-height: 1.1;
 
         @include media('>=desktop-small') {
             position: static;

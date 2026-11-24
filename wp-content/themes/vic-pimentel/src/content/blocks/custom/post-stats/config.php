@@ -5,7 +5,7 @@ $config = [
     'icon' => 'chart-bar',
     'field_defaults' => [
         'spacing_top' => 'none',
-        'spacing_bottom' => 'default',
+        'spacing_bottom' => 'normal',
     ],
     'bail_message' => 'Add 1–3 stats to display this block.',
 ];

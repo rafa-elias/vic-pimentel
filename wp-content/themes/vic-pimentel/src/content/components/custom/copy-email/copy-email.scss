@@ -15,6 +15,9 @@
     .copy-email-address {
         @include typography($p-l);
 
+        // Figma copy-email keeps 18px on the mobile frames (p-l drops to 16 there).
+        font-size: fluid((20 20 20 18 18 18));
+
         min-width: 0;
         overflow: hidden;
         text-overflow: ellipsis;
