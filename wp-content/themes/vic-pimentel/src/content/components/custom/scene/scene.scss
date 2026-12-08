@@ -87,6 +87,17 @@ $grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width=
             radial-gradient(ellipse 80% 70% at 50% 40%, $low-gray, $black 85%);
     }
 
+    // Client review 2026-11-25: on phones the full footer scene reads as a ring around the
+    // content. Render it on a wider (desktop-like) canvas and show only its middle.
+    &.scene-footer .scene-canvas {
+        @include media('<mobile-large') {
+            left: 50%;
+            right: auto;
+            width: 260%;
+            transform: translateX(-50%);
+        }
+    }
+
     &.scene-footer .scene-fallback {
         background:
             radial-gradient(ellipse 55% 70% at 60% 115%, $black, transparent 75%),

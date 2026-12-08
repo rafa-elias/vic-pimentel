@@ -8,6 +8,13 @@
         margin-top: 0;
         margin-bottom: 0;
 
+        // Figma 380 (designer update 2026-11-25): stacked, centred, inset 48px each side.
+        @include media('<mobile-large') {
+            gap: $space-s;
+            padding: 0 $space-2xl;
+            text-align: center;
+        }
+
         @include media('>=mobile-large') {
             grid-template-columns: repeat(3, minmax(0, 1fr));
         }

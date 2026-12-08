@@ -29,11 +29,14 @@
         flex-direction: column;
         align-items: center;
         gap: $space-xs;
+        // Figma (designer update 2026-11-25): extra space-l above the row up to 1024 only.
+        padding-top: $space-l;
         text-align: center;
 
         // Figma: centred up to 1024, left-aligned on the desktop frames.
         @include media('>=desktop-small') {
             align-items: flex-start;
+            padding-top: 0;
             text-align: left;
         }
     }
@@ -50,13 +53,15 @@
     .footer-columns {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: $space-l;
+        // Figma 380/600: stacked columns 48 apart (space-2xl); side by side space-l from 1024.
+        gap: $space-2xl;
         margin: $space-xl 0;
         padding-top: $space-l;
         border-top: 1px solid $border-hover;
 
         @include media('>=tablet') {
             grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: $space-l;
         }
 
         @include media('>=desktop-small') {
@@ -144,14 +149,22 @@
         white-space: nowrap;
     }
 
+    // Up to 1024 the pair hugs the centre line (the text row above widens both columns).
     .footer-signature {
         grid-area: signature;
+        justify-self: end;
+
+        @include media('>=desktop-small') {
+            justify-self: stretch;
+        }
     }
 
     .footer-label {
         grid-area: label;
+        justify-self: start;
 
         @include media('>=desktop-small') {
+            justify-self: stretch;
             text-align: right;
         }
     }

@@ -352,7 +352,7 @@ update_field('default_image', ['image' => vp_seed_media("$dir/default-image.jpg"
 update_field('access_enabled', 1, 'option');
 update_field('access_cookie_days', 2, 'option');
 update_field('access_redirect', 'home', 'option');
-update_field('access_loading_seconds', 4, 'option');
+update_field('access_loading_seconds', 8, 'option');
 foreach ([
     'title' => 'Welcome To My Portfolio!',
     'text' => 'Designing is an intricate dance between utility and aesthetics, where every choice can make or break the final outcome. It encompasses.',

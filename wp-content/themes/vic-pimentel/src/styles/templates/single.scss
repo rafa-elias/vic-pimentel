@@ -21,7 +21,8 @@ body.single-post .is-root-container {
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: $space-m;
+        // Title first, category | date right under it (client review 2026-11-25).
+        gap: $space-s;
         text-align: center;
     }
 

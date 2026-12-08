@@ -13,12 +13,16 @@
 
         position: relative;
         display: block;
+        // Explicit widths: Safari lays out <button> content shrink-to-fit, which collapsed
+        // the thumbnail to 0 (only the padding showed).
+        width: 100%;
         padding: $space-l;
         transition: background $fast $ease, border-color $fast $ease;
     }
 
     .card-thumb {
         display: block;
+        width: 100%;
         aspect-ratio: 465 / 290;
         border-radius: $radius-m;
         box-shadow: 0 rem(4) rem(20) tint($black, 40);

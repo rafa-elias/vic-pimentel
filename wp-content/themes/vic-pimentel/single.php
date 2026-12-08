@@ -21,6 +21,13 @@ while (have_posts()):
             <div class="wrapper ember-entrance-group">
                 <div class="column-media project-hero-inner">
                     <div class="project-hero-head ember-entrance">
+                        <h1 class="project-title">
+                            <?php if (!empty($card['favicon'])): ?>
+                                <?php component('image', $card['favicon'], ['max_size' => 'thumbnail', 'html_tag' => 'span', 'class' => 'project-favicon', 'lazyload' => false, 'is_priority_candidate' => false]); ?>
+                            <?php endif ?>
+                            <span><?= esc_html($card['company']) ?></span>
+                        </h1>
+
                         <p class="project-meta">
                             <?php if ($card['category']): ?>
                                 <span class="project-category"><?= esc_html($card['category']) ?></span>
@@ -28,13 +35,6 @@ while (have_posts()):
                             <?php endif ?>
                             <span class="project-date"><?= esc_html(sprintf(__('Posted on %s', 'rear-theme'), get_the_date('M j, Y'))) ?></span>
                         </p>
-
-                        <h1 class="project-title">
-                            <?php if (!empty($card['favicon'])): ?>
-                                <?php component('image', $card['favicon'], ['max_size' => 'thumbnail', 'html_tag' => 'span', 'class' => 'project-favicon', 'lazyload' => false, 'is_priority_candidate' => false]); ?>
-                            <?php endif ?>
-                            <span><?= esc_html($card['company']) ?></span>
-                        </h1>
                     </div>
 
                     <div class="project-thumbnail ember-entrance">

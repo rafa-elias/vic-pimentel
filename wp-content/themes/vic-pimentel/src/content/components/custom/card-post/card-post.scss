@@ -99,6 +99,12 @@
         z-index: 4;
     }
 
+    // Client review 2026-11-25: no play button at rest; pause shows on hover, play once paused.
+    &:hover .card-thumb .media-toggle,
+    &:focus-within .card-thumb .media-toggle {
+        opacity: 1;
+    }
+
     @media (hover: hover) {
         &:hover .card-media-box {
             background: $surface-hover;

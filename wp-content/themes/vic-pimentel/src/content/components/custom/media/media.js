@@ -36,6 +36,8 @@ function initMedia(el) {
 
     const setState = playing => {
         el.classList.toggle('is-playing', playing);
+        // A visitor-paused video keeps its frame on screen instead of the poster.
+        el.classList.toggle('is-held', !playing && userPaused);
 
         if (toggle) {
             toggle.setAttribute('aria-label', playing ? toggle.dataset.labelPause : toggle.dataset.labelPlay);
@@ -57,6 +59,7 @@ function initMedia(el) {
             } else {
                 userPaused = true;
                 pause();
+                setState(false);
             }
         });
     }
@@ -64,8 +67,10 @@ function initMedia(el) {
     if (mode === 'hover') {
         const root = el.closest('.js-media-hover') || el;
 
+        // Hovering again resumes from the frame the visitor paused on (client review 2026-11-25).
         root.addEventListener('pointerenter', event => {
-            if (event.pointerType === 'touch' || userPaused) return;
+            if (event.pointerType === 'touch') return;
+            userPaused = false;
             play();
         });
 

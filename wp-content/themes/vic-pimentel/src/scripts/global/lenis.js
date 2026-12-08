@@ -24,6 +24,15 @@ if (isFrontend() && !prefersReducedMotion) {
     }
 
     requestAnimationFrame(raf);
+
+    // <html> and <body> are height: 100%, so Lenis' own ResizeObserver on <html> never fires
+    // when the page grows/shrinks (AJAX listing tabs, lazy media) and its scroll limit goes
+    // stale — the visitor couldn't reach the end of the page. Watch the page wrapper instead.
+    let resizeTimer = null;
+    new ResizeObserver(() => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => lenis.resize(), 100);
+    }).observe(document.querySelector('body > .is-root-container') || document.body);
 }
 
 window.theme.registerPackages({

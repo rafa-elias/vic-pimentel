@@ -59,6 +59,9 @@ $font-1: "Instrument Serif", "Instrument Serif Fallback", "Times New Roman", ser
 $font-2: "Inter", "Inter Fallback", Arial, sans-serif;
 
 $letter-spacing: -0.03em;
+// Regular-weight paragraphs (long reading text) are opened up to -1% — -3% tired the eye
+// on the text-heavy Post Detail/About pages (client review 2026-11-25). Bold/short styles keep -3%.
+$letter-spacing-body: -0.01em;
 
 // -----------------------------------------------------------------------------
 // Fluid token tables (px, Figma mode order). Read by common/_tokens.scss.
@@ -144,8 +147,8 @@ $fs-s-2: var(--fs-s-2);
     @return (font-family: $font-1, font-size: $size, font-weight: 400, line-height: 1.1, letter-spacing: $letter-spacing);
 }
 
-@function _sans($size, $weight: 400, $line-height: 1.3) {
-    @return (font-family: $font-2, font-size: $size, font-weight: $weight, line-height: $line-height, letter-spacing: $letter-spacing);
+@function _sans($size, $weight: 400, $line-height: 1.3, $tracking: $letter-spacing) {
+    @return (font-family: $font-2, font-size: $size, font-weight: $weight, line-height: $line-height, letter-spacing: $tracking);
 }
 
 $heading-3xl: _serif($fs-h-3xl);
@@ -156,19 +159,19 @@ $heading-m: _serif($fs-h-m);
 $heading-s: _serif($fs-h-s);
 $heading-xs: _serif($fs-h-xs);
 
-$p-2xl: _sans($fs-p-2xl);
+$p-2xl: _sans($fs-p-2xl, $tracking: $letter-spacing-body);
 $p-2xl-bold: _sans($fs-p-2xl, 600);
-$p-xl: _sans($fs-p-xl);
+$p-xl: _sans($fs-p-xl, $tracking: $letter-spacing-body);
 $p-xl-bold: _sans($fs-p-xl, 600);
-$p-l: _sans($fs-p-l);
+$p-l: _sans($fs-p-l, $tracking: $letter-spacing-body);
 $p-l-bold: _sans($fs-p-l, 600);
-$p-m: _sans($fs-p-m);
+$p-m: _sans($fs-p-m, $tracking: $letter-spacing-body);
 $p-m-bold: _sans($fs-p-m, 600);
-$p-s: _sans($fs-p-s);
+$p-s: _sans($fs-p-s, $tracking: $letter-spacing-body);
 $p-s-bold: _sans($fs-p-s, 600);
-$p-xs: _sans($fs-p-xs);
+$p-xs: _sans($fs-p-xs, $tracking: $letter-spacing-body);
 $p-xs-bold: _sans($fs-p-xs, 600);
-$p-2xs: _sans($fs-p-2xs);
+$p-2xs: _sans($fs-p-2xs, $tracking: $letter-spacing-body);
 $p-2xs-bold: _sans($fs-p-2xs, 600);
 
 $action-xl: _sans($fs-a-xl, 600, 1.1);

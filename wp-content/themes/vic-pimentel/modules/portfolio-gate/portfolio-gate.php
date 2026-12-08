@@ -136,7 +136,7 @@ add_action('template_redirect', function (): void {
 
             vp_access_render('loading', [
                 'target' => wp_validate_redirect($target, home_url('/')),
-                'seconds' => max(1, min(10, (int) vp_access_setting('loading_seconds', 4))),
+                'seconds' => max(1, min(10, (int) vp_access_setting('loading_seconds', 8))),
             ]);
         }
 
